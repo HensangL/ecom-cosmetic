@@ -95,12 +95,16 @@ export default function Header() {
             </button>
 
             {/* Account */}
-            <button className="hidden md:flex text-[#8B3055] hover:text-[#D4537E] transition-colors p-1">
+            <Link
+              to="/login"
+              aria-label="Go to login"
+              className="hidden md:flex text-[#8B3055] hover:text-[#D4537E] transition-colors p-1"
+            >
               <svg className="w-5 h-5" fill="none" stroke="currentColor" strokeWidth={1.5} strokeLinecap="round" strokeLinejoin="round" viewBox="0 0 24 24">
                 <circle cx="12" cy="8" r="4" />
                 <path d="M4 20c0-4 3.6-7 8-7s8 3 8 7" />
               </svg>
-            </button>
+            </Link>
 
             {/* Wishlist */}
             <button className="hidden md:flex text-[#8B3055] hover:text-[#D4537E] transition-colors p-1">
