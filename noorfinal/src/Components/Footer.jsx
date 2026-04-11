@@ -21,7 +21,7 @@ const socials = [
 
 const badges = [
   { icon: '🌱', text: 'Vegan' },
-  { icon: '🐰', text: 'Cruelty‑Free' },
+  { icon: '🐰', text: 'Cruelty-Free' },
   { icon: '♻️', text: 'Sustainable' },
   { icon: '🧪', text: 'Dermatologist Tested' },
 ]
@@ -35,14 +35,13 @@ function FooterLink({ children }) {
         onMouseEnter={() => setHovered(true)}
         onMouseLeave={() => setHovered(false)}
         style={{
-          fontSize: 12,
+          fontSize: 14,
           color: hovered ? colors.champagne : 'rgba(253,240,243,0.42)',
           textDecoration: 'none',
-          letterSpacing: '0.06em',
+          letterSpacing: hovered ? '0.12em' : '0.06em',
           fontWeight: 300,
           transition: 'color 0.22s, letter-spacing 0.22s',
           display: 'inline-block',
-          letterSpacing: hovered ? '0.12em' : '0.06em',
         }}
       >
         {children}
@@ -76,7 +75,6 @@ export default function Footer() {
         .badge-item:hover { border-color: rgba(212,175,122,0.55) !important; background: rgba(212,175,122,0.07) !important; }
       `}</style>
 
-      {/* Decorative drifting petals (pure CSS, aria-hidden) */}
       {['9%', '31%', '58%', '79%', '93%'].map((left, i) => (
         <span key={i} aria-hidden="true" style={{
           position: 'absolute',
@@ -90,7 +88,7 @@ export default function Footer() {
         }}>🌸</span>
       ))}
 
-      {/* ── TOP STRIP: editorial wordmark ── */}
+      {/* Top Strip */}
       <div style={{
         borderBottom: '1px solid rgba(253,240,243,0.07)',
         padding: '3.2rem 5rem 2.6rem',
@@ -102,11 +100,10 @@ export default function Footer() {
         position: 'relative',
         zIndex: 1,
       }}>
-        {/* Wordmark */}
         <div>
           <div style={{
             fontFamily: "'Cormorant Garamond', serif",
-            fontSize: 'clamp(3rem, 6vw, 5.2rem)',
+            fontSize: 'clamp(3.2rem, 6vw, 5.4rem)',
             fontWeight: 300,
             lineHeight: 0.92,
             letterSpacing: '-0.01em',
@@ -116,7 +113,7 @@ export default function Footer() {
             <em style={{ color: colors.rose, fontStyle: 'italic', marginLeft: 6 }}>Beauty</em>
           </div>
           <div style={{
-            fontSize: 10,
+            fontSize: 12,
             letterSpacing: '0.32em',
             textTransform: 'uppercase',
             color: colors.champagne,
@@ -127,7 +124,6 @@ export default function Footer() {
           </div>
         </div>
 
-        {/* Social pills */}
         <div style={{ display: 'flex', gap: 10, flexWrap: 'wrap' }}>
           {socials.map(s => (
             <a
@@ -141,18 +137,19 @@ export default function Footer() {
                 background: 'rgba(255,255,255,0.03)',
                 color: 'rgba(253,240,243,0.6)',
                 textDecoration: 'none',
-                fontSize: 11, letterSpacing: '0.09em',
+                fontSize: 13,
+                letterSpacing: '0.09em',
                 transition: 'all 0.22s',
               }}
             >
-              <span style={{ fontSize: 14, color: colors.rose }}>{s.icon}</span>
+              <span style={{ fontSize: 15, color: colors.rose }}>{s.icon}</span>
               <span style={{ fontWeight: 300 }}>{s.handle}</span>
             </a>
           ))}
         </div>
       </div>
 
-      {/* ── MAIN GRID ── */}
+      {/* Main Grid */}
       <div style={{
         display: 'grid',
         gridTemplateColumns: '1.8fr 1fr 1fr 1fr',
@@ -161,16 +158,18 @@ export default function Footer() {
         position: 'relative',
         zIndex: 1,
       }}>
-        {/* Brand column */}
         <div className="footer-col" style={{ animationDelay: '0s' }}>
           <p style={{
-            fontSize: 13, lineHeight: 1.82, fontWeight: 300,
-            color: 'rgba(253,240,243,0.48)', maxWidth: '26ch', marginBottom: 28,
+            fontSize: 15,
+            lineHeight: 1.82,
+            fontWeight: 300,
+            color: 'rgba(253,240,243,0.48)',
+            maxWidth: '26ch',
+            marginBottom: 28,
           }}>
             Clean beauty for every skin tone. Crafted with love, respect, and intention — because beauty is a right, not a privilege.
           </p>
 
-          {/* Certification badges */}
           <div style={{ display: 'flex', flexWrap: 'wrap', gap: 8 }}>
             {badges.map(b => (
               <div key={b.text} className="badge-item" style={{
@@ -178,40 +177,46 @@ export default function Footer() {
                 padding: '5px 12px', borderRadius: 20,
                 border: '1px solid rgba(253,240,243,0.1)',
                 background: 'rgba(255,255,255,0.03)',
-                fontSize: 10, letterSpacing: '0.1em',
+                fontSize: 12,
+                letterSpacing: '0.1em',
                 color: 'rgba(253,240,243,0.45)',
-                transition: 'all 0.22s', cursor: 'default',
+                transition: 'all 0.22s',
+                cursor: 'default',
               }}>
-                <span style={{ fontSize: 12 }}>{b.icon}</span>
+                <span style={{ fontSize: 13 }}>{b.icon}</span>
                 {b.text}
               </div>
             ))}
           </div>
         </div>
 
-        {/* Link columns */}
-        {[
-          { title: 'Shop', links: shopLinks, delay: '0.08s' },
+        {[{ title: 'Shop', links: shopLinks, delay: '0.08s' },
           { title: 'Help', links: helpLinks, delay: '0.16s' },
-          { title: 'Company', links: companyLinks, delay: '0.24s' },
-        ].map(col => (
-          <div key={col.title} className="footer-col" style={{ animationDelay: col.delay }}>
-            <div style={{
-              fontSize: 10, letterSpacing: '0.28em', textTransform: 'uppercase',
-              color: colors.champagne, fontWeight: 500, marginBottom: 20,
-              display: 'flex', alignItems: 'center', gap: 8,
-            }}>
-              <span style={{ width: 18, height: 1, background: colors.champagne, display: 'inline-block', opacity: 0.5 }} />
-              {col.title}
+          { title: 'Company', links: companyLinks, delay: '0.24s' }]
+          .map(col => (
+            <div key={col.title} className="footer-col" style={{ animationDelay: col.delay }}>
+              <div style={{
+                fontSize: 12,
+                letterSpacing: '0.28em',
+                textTransform: 'uppercase',
+                color: colors.champagne,
+                fontWeight: 500,
+                marginBottom: 20,
+                display: 'flex',
+                alignItems: 'center',
+                gap: 8,
+              }}>
+                <span style={{ width: 18, height: 1, background: colors.champagne, display: 'inline-block', opacity: 0.5 }} />
+                {col.title}
+              </div>
+              <ul style={{ listStyle: 'none', padding: 0, margin: 0, display: 'flex', flexDirection: 'column', gap: 11 }}>
+                {col.links.map(l => <FooterLink key={l}>{l}</FooterLink>)}
+              </ul>
             </div>
-            <ul style={{ listStyle: 'none', padding: 0, margin: 0, display: 'flex', flexDirection: 'column', gap: 11 }}>
-              {col.links.map(l => <FooterLink key={l}>{l}</FooterLink>)}
-            </ul>
-          </div>
-        ))}
+          ))}
       </div>
 
-      {/* ── BOTTOM BAR ── */}
+      {/* Bottom */}
       <div style={{
         borderTop: '1px solid rgba(253,240,243,0.07)',
         margin: '0 5rem',
@@ -224,15 +229,19 @@ export default function Footer() {
         position: 'relative',
         zIndex: 1,
       }}>
-        <span style={{ fontSize: 11, color: 'rgba(253,240,243,0.28)', letterSpacing: '0.07em', fontWeight: 300 }}>
+        <span style={{ fontSize: 13, color: 'rgba(253,240,243,0.28)', letterSpacing: '0.07em', fontWeight: 300 }}>
           © 2026 Noor Beauty &amp; Cosmetics. All rights reserved.
         </span>
 
         <div style={{ display: 'flex', gap: 24, flexWrap: 'wrap' }}>
           {['Privacy Policy', 'Terms of Use', 'Cookie Settings', 'Accessibility'].map(l => (
             <a key={l} href="#" style={{
-              fontSize: 11, color: 'rgba(253,240,243,0.28)', textDecoration: 'none',
-              letterSpacing: '0.07em', fontWeight: 300, transition: 'color 0.2s',
+              fontSize: 13,
+              color: 'rgba(253,240,243,0.28)',
+              textDecoration: 'none',
+              letterSpacing: '0.07em',
+              fontWeight: 300,
+              transition: 'color 0.2s',
             }}
               onMouseEnter={e => e.target.style.color = colors.rose}
               onMouseLeave={e => e.target.style.color = 'rgba(253,240,243,0.28)'}
@@ -240,7 +249,7 @@ export default function Footer() {
           ))}
         </div>
 
-        <span style={{ fontSize: 11, color: colors.champagne, opacity: 0.45, letterSpacing: '0.1em' }}>
+        <span style={{ fontSize: 13, color: colors.champagne, opacity: 0.45, letterSpacing: '0.1em' }}>
           Made with 🌸 by Noor
         </span>
       </div>

@@ -19,9 +19,9 @@ const navLinks = [
 ]
 
 function getLinkClass(item) {
-  if (item.sale) return 'relative text-[11px] tracking-widest uppercase px-5 py-4 transition-colors duration-200 group text-[#D4537E] font-medium hover:text-[#8B3055]'
-  if (item.active) return 'relative text-[11px] tracking-widest uppercase px-5 py-4 transition-colors duration-200 group text-[#D4537E]'
-  return 'relative text-[11px] tracking-widest uppercase px-5 py-4 transition-colors duration-200 group text-[#2C1A22] hover:text-[#D4537E]'
+  if (item.sale) return 'relative text-sm tracking-widest uppercase px-5 py-4 transition-colors duration-200 group text-[#D4537E] font-medium hover:text-[#8B3055]'
+  if (item.active) return 'relative text-sm tracking-widest uppercase px-5 py-4 transition-colors duration-200 group text-[#D4537E]'
+  return 'relative text-sm tracking-widest uppercase px-5 py-4 transition-colors duration-200 group text-[#2C1A22] hover:text-[#D4537E]'
 }
 
 export default function Header() {
@@ -32,7 +32,7 @@ export default function Header() {
     <header className="font-sans">
 
       {/* Announcement Bar */}
-      <div className="bg-[#8B3055] text-[#F2C4CE] text-center text-xs tracking-widest py-2.5 px-4 font-light">
+      <div className="bg-[#8B3055] text-[#F2C4CE] text-center text-sm tracking-widest py-2.5 px-4 font-light">
         Free shipping on orders over $75 &nbsp;·&nbsp;{' '}
         <span className="text-[#D4AF7A] font-normal">Use code NOOR for 15% off your first order</span>
         &nbsp;·&nbsp; Free returns
@@ -50,14 +50,14 @@ export default function Header() {
                 <Link
                   key={link.label}
                   to={link.path}
-                  className="text-[#8B3055] text-[11px] tracking-widest uppercase font-light hover:text-[#D4537E] transition-colors duration-200"
+                  className="text-[#8B3055] text-sm tracking-widest uppercase font-light hover:text-[#D4537E] transition-colors duration-200"
                 >
                   {link.label}
                 </Link>
               ) : (
                 <span
                   key={link.label}
-                  className="text-[#8B3055] text-[11px] tracking-widest uppercase font-light cursor-pointer hover:text-[#D4537E] transition-colors duration-200"
+                  className="text-[#8B3055] text-sm tracking-widest uppercase font-light cursor-pointer hover:text-[#D4537E] transition-colors duration-200"
                 >
                   {link.label}
                 </span>
@@ -74,7 +74,7 @@ export default function Header() {
               >
                 Noor
               </span>
-              <span className="block text-[#D4AF7A] text-[8px] tracking-[0.35em] uppercase mt-1 font-normal">
+              <span className="block text-[#D4AF7A] text-xs tracking-[0.35em] uppercase mt-1 font-normal">
                 Beauty & Cosmetics
               </span>
             </Link>
@@ -116,7 +116,7 @@ export default function Header() {
                 <line x1="3" y1="6" x2="21" y2="6" />
                 <path d="M16 10a4 4 0 0 1-8 0" />
               </svg>
-              <span className="absolute -top-1 -right-1 bg-[#D4537E] text-white text-[9px] font-medium w-4 h-4 rounded-full flex items-center justify-center">
+              <span className="absolute -top-1 -right-1 bg-[#D4537E] text-white text-[10px] font-medium w-4 h-4 rounded-full flex items-center justify-center">
                 3
               </span>
             </button>
@@ -153,11 +153,11 @@ export default function Header() {
               autoFocus
               type="text"
               placeholder="Search for lipsticks, serums, foundations…"
-              className="flex-1 bg-transparent outline-none text-sm text-[#2C1A22] placeholder-[#F2C4CE] tracking-wide font-light"
+              className="flex-1 bg-transparent outline-none text-base text-[#2C1A22] placeholder-[#F2C4CE] tracking-wide font-light"
             />
             <button
               onClick={() => setSearchOpen(false)}
-              className="text-[#8B3055] text-[11px] tracking-widest uppercase hover:text-[#D4537E] transition-colors"
+              className="text-[#8B3055] text-xs tracking-widest uppercase hover:text-[#D4537E] transition-colors"
             >
               Close
             </button>
@@ -190,8 +190,8 @@ export default function Header() {
                 key={item.label}
                 href="#"
                 className={item.sale
-                  ? 'block px-6 py-3.5 text-[#D4537E] text-sm tracking-widest uppercase font-medium hover:bg-[#FDF0F3] transition-colors'
-                  : 'block px-6 py-3.5 text-[#2C1A22] text-sm tracking-widest uppercase border-b border-[#F2C4CE]/50 hover:bg-[#FDF0F3] hover:text-[#D4537E] transition-colors'}
+                  ? 'block px-6 py-3.5 text-[#D4537E] text-base tracking-widest uppercase font-medium hover:bg-[#FDF0F3] transition-colors'
+                  : 'block px-6 py-3.5 text-[#2C1A22] text-base tracking-widest uppercase border-b border-[#F2C4CE]/50 hover:bg-[#FDF0F3] hover:text-[#D4537E] transition-colors'}
               >
                 {item.label}
               </a>
@@ -202,14 +202,14 @@ export default function Header() {
                   <Link
                     key={link.label}
                     to={link.path}
-                    className="text-[#8B3055] text-[11px] tracking-widest uppercase font-light hover:text-[#D4537E] transition-colors"
+                    className="text-[#8B3055] text-xs tracking-widest uppercase font-light hover:text-[#D4537E] transition-colors"
                   >
                     {link.label}
                   </Link>
                 ) : (
                   <span
                     key={link.label}
-                    className="text-[#8B3055] text-[11px] tracking-widest uppercase font-light"
+                    className="text-[#8B3055] text-xs tracking-widest uppercase font-light"
                   >
                     {link.label}
                   </span>
